@@ -26,7 +26,7 @@ export const blogsData = [
     id: 3,
     title: "How WSO2 AI Gateway Simplifies Secure and Scalable AI Integration for Modern Enterprises",
     category: "wso2",
-    categoryLabel: "WSO2 AI gatway",
+    categoryLabel: "WSO2 AI Gateway",
     date: "12/07/2026",
     excerpt: "Right now, artificial intelligence is moving at absolute warp speed... This is where the WSO2 AI Gateway comes in. Think of it as a smart, secure border checkpoint that sits between your internal apps and external AI models, letting you innovate at full speed without losing control of the wheel.",
     tags: ["WSO2", "AI Gateway"],

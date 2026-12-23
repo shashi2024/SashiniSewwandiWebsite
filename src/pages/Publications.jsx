@@ -64,10 +64,28 @@ export default function Publications() {
         </div>
       </div>
 
-      <section style={{ padding: '2rem 2rem 6rem' }}>
+      <section style={{ padding: '0.5rem 2rem 6rem' }}>
         <div className="container">
+          {/* Research Output Snapshot */}
+          <ScrollReveal className="company-meta-strip visible" style={{ marginTop: 0, marginBottom: '2.5rem', maxWidth: '880px' }}>
+            <div className="company-meta-item">
+              <span className="company-meta-value">{totalPapers}</span>
+              <span className="company-meta-label">Published Paper</span>
+            </div>
+            <div className="company-meta-divider" aria-hidden="true"></div>
+            <div className="company-meta-item">
+              <span className="company-meta-value">CICN 2024</span>
+              <span className="company-meta-label">Conference Venue</span>
+            </div>
+            <div className="company-meta-divider" aria-hidden="true"></div>
+            <div className="company-meta-item">
+              <span className="company-meta-value">Presenter Certificate</span>
+              <span className="company-meta-label">Official Recognition</span>
+            </div>
+          </ScrollReveal>
+
           {/* Search + Filter */}
-          <ScrollReveal className="search-wrap">
+          <ScrollReveal className="search-wrap visible">
             <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8"/>
               <line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -81,7 +99,7 @@ export default function Publications() {
             />
           </ScrollReveal>
 
-          <ScrollReveal className="filter-row">
+          <ScrollReveal className="filter-row visible">
             <button 
               className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`}
               onClick={() => handleFilterClick('all')}
@@ -119,10 +137,9 @@ export default function Publications() {
             <div className="publications-main" id="pub-list">
               {filteredPublications.length > 0 ? (
                 <div>
-                  {/* Grouped by Year or just sorted */}
-                  <ScrollReveal className="pub-year-header" style={{ marginBottom: '1.5rem', marginTop: '0.5rem' }}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--accent-gold)', letterSpacing: '3px', textTransform: 'uppercase' }}>
-                      — Publications —
+                  <ScrollReveal className="pub-year-header visible" style={{ marginBottom: '1.25rem', marginTop: '0.25rem' }}>
+                    <span className="company-subsection-eyebrow" style={{ marginBottom: 0 }}>
+                      — Publications ({filteredPublications.length}) —
                     </span>
                   </ScrollReveal>
 
@@ -135,7 +152,7 @@ export default function Publications() {
                   ))}
                 </div>
               ) : (
-                <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)', fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>
+                <div className="card" style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>
                   No publications found matching your search.
                 </div>
               )}

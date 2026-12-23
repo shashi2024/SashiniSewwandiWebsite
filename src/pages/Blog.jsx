@@ -39,7 +39,7 @@ export default function Blog() {
 
   const categories = [
     { id: 'all', label: 'All Posts', count: totalCount },
-    { id: 'ai', label: 'Artificial Inteligance', count: aiCount },
+    { id: 'ai', label: 'Artificial Intelligence', count: aiCount },
     { id: 'wso2', label: 'WSO2', count: wso2Count },
     { id: 'programming', label: 'Programming', count: programmingCount },
     { id: 'research', label: 'Research', count: researchCount },
@@ -71,10 +71,33 @@ export default function Blog() {
         </div>
       </div>
 
-      <section style={{ padding: '2rem 2rem 6rem' }}>
+      <section style={{ padding: '0.5rem 2rem 6rem' }}>
         <div className="container">
+          {/* Writing Snapshot */}
+          <ScrollReveal className="company-meta-strip visible" style={{ marginTop: 0, marginBottom: '2.5rem', maxWidth: '880px' }}>
+            <div className="company-meta-item">
+              <span className="company-meta-value">{totalCount}</span>
+              <span className="company-meta-label">Published Articles</span>
+            </div>
+            <div className="company-meta-divider" aria-hidden="true"></div>
+            <div className="company-meta-item">
+              <span className="company-meta-value">{wso2Count}</span>
+              <span className="company-meta-label">WSO2 &amp; Integration</span>
+            </div>
+            <div className="company-meta-divider" aria-hidden="true"></div>
+            <div className="company-meta-item">
+              <span className="company-meta-value">{programmingCount}</span>
+              <span className="company-meta-label">Programming Guides</span>
+            </div>
+            <div className="company-meta-divider" aria-hidden="true"></div>
+            <div className="company-meta-item">
+              <span className="company-meta-value">{studyCount}</span>
+              <span className="company-meta-label">Mindfulness &amp; Study</span>
+            </div>
+          </ScrollReveal>
+
           {/* Search */}
-          <ScrollReveal className="search-wrap">
+          <ScrollReveal className="search-wrap visible">
             <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8"/>
               <line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -92,43 +115,16 @@ export default function Blog() {
             {/* Main Blog Feed */}
             <main id="blog-feed">
               {/* Filter row */}
-              <ScrollReveal className="filter-row">
-                <button 
-                  className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`}
-                  onClick={() => handleFilterClick('all')}
-                >
-                  All Posts
-                </button>
-                <button 
-                  className={`filter-btn ${activeFilter === 'ai' ? 'active' : ''}`}
-                  onClick={() => handleFilterClick('ai')}
-                >
-                  Artificial Inteligance
-                </button>
-                <button 
-                  className={`filter-btn ${activeFilter === 'wso2' ? 'active' : ''}`}
-                  onClick={() => handleFilterClick('wso2')}
-                >
-                  WSO2
-                </button>
-                <button 
-                  className={`filter-btn ${activeFilter === 'programming' ? 'active' : ''}`}
-                  onClick={() => handleFilterClick('programming')}
-                >
-                  Programming
-                </button>
-                <button 
-                  className={`filter-btn ${activeFilter === 'research' ? 'active' : ''}`}
-                  onClick={() => handleFilterClick('research')}
-                >
-                  Research
-                </button>
-                <button 
-                  className={`filter-btn ${activeFilter === 'study' ? 'active' : ''}`}
-                  onClick={() => handleFilterClick('study')}
-                >
-                  Study
-                </button>
+              <ScrollReveal className="filter-row visible">
+                {categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    className={`filter-btn ${activeFilter === cat.id ? 'active' : ''}`}
+                    onClick={() => handleFilterClick(cat.id)}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
               </ScrollReveal>
 
               {filteredBlogs.length > 0 ? (
@@ -140,7 +136,7 @@ export default function Blog() {
                   />
                 ))
               ) : (
-                <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)', fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>
+                <div className="card" style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>
                   No posts found matching your search.
                 </div>
               )}
@@ -152,12 +148,12 @@ export default function Blog() {
               <ScrollReveal className="card sidebar-card">
                 <div className="sidebar-title">✍️ The Author</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                  <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: 'var(--gradient-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', border: '1px solid var(--border-color)', flexShrink: 0, overflow: 'hidden' }}>
+                  <div style={{ width: '54px', height: '54px', borderRadius: '50%', background: 'var(--gradient-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', border: '2px solid var(--accent-gold-light)', flexShrink: 0, overflow: 'hidden' }}>
                     <img src="/images/photo.jpg" alt="Sashini Sewwandi" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Sashini Sewwandi</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>Research Engineer · AI/ML</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.98rem', color: 'var(--text-primary)' }}>Sashini Sewwandi</div>
+                    <div style={{ fontSize: '0.73rem', color: 'var(--accent-teal-light)', fontFamily: 'var(--font-mono)' }}>Product Owner · QA · AI/ML</div>
                   </div>
                 </div>
                 <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.7, fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>

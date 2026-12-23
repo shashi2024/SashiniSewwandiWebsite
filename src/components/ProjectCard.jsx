@@ -30,14 +30,22 @@ export default function ProjectCard({ project, delayClass = "" }) {
   return (
     <ScrollReveal delayClass={delayClass}>
       <div className="card project-card">
-        <span className={`project-badge ${getBadgeClass(project.category)}`}>
-          {project.badge}
-        </span>
+        <div className="project-card-head">
+          <span className={`project-badge ${getBadgeClass(project.category)}`}>
+            {project.badge}
+          </span>
+          {project.period && (
+            <span className="project-period">{project.period}</span>
+          )}
+        </div>
         <h3 className="project-title">{project.title}</h3>
-        <p className="project-desc">
-          {project.period && <React.Fragment>{project.period}<br/></React.Fragment>}
-          {project.description}
-        </p>
+        <p className="project-desc">{project.description}</p>
+        {project.pmFocus && (
+          <div className="project-pm-focus">
+            <span className="project-pm-label">PM Focus</span>
+            <span className="project-pm-text">{project.pmFocus}</span>
+          </div>
+        )}
         <div className="project-tags">
           {project.tags && project.tags.map((tag, idx) => (
             <span key={idx} className="tag">{tag}</span>

@@ -2,13 +2,80 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
-import ProjectCard from '../components/ProjectCard';
-import PubCard from '../components/PubCard';
-import BlogCard from '../components/BlogCard';
-import { personalProjects } from '../data/projects';
-import { publicationsData } from '../data/publications';
-import { blogsData } from '../data/blogs';
-import { experienceData } from '../data/experience';
+
+const HERO_PHRASES = [
+  'IT Project Coordination',
+  'ERP Product Ownership',
+  'Stakeholder Management',
+  'Requirements Gathering',
+  'User Acceptance Testing (UAT)',
+  'Client Relationship Management',
+  'Project Reporting',
+  'Issue Tracking & Resolution',
+  'End-User Training',
+  'Software Quality Assurance'
+];
+
+const principles = [
+  {
+    icon: '🌉',
+    title: 'Bridging Business & Tech',
+    desc: 'I translate client goals into clear requirements, keep stakeholders aligned, and help engineering teams focus on building what matters most.'
+  },
+  {
+    icon: '🧭',
+    title: 'User-First Adoption',
+    desc: 'Delivery does not end at deployment — I prioritize smooth onboarding, clear demos, practical training, and thoughtful feedback loops.'
+  },
+  {
+    icon: '🎯',
+    title: 'Structured Execution',
+    desc: 'Clear documentation, transparent weekly reporting, and proactive risk tracking keep complex projects steady from kickoff to release.'
+  },
+  {
+    icon: '🌱',
+    title: 'Continuous Learning',
+    desc: 'From enterprise ERP operations and API integration to applied AI research, I stay curious about how technology solves human problems.'
+  }
+];
+
+const interestTags = [
+  'Project Management',
+  'Product Operations',
+  'ERP Systems',
+  'Stakeholder Alignment',
+  'Software Quality',
+  'API & Enterprise Integration',
+  'Applied AI & ML',
+  'Mental Health Tech',
+  'Technical Writing',
+  'Mindfulness',
+  'Community Service'
+];
+
+const highlights = [
+  {
+    label: 'Research',
+    title: 'Published AI Research',
+    desc: 'Co-authored "AI Powered Depression Monitoring System for Sinhala and Tamil Users," presented at the CICN Conference (2024) with an official Presenter Certificate.',
+    link: '/publications',
+    linkText: 'View Publications →'
+  },
+  {
+    label: 'Writing',
+    title: 'Technical Essays & Reflection',
+    desc: 'I share practical writing on WSO2 API Manager, Micro Integrator, AI Gateway, programming languages, and managing stress through mindfulness.',
+    link: '/blog',
+    linkText: 'Read Articles →'
+  },
+  {
+    label: 'Community',
+    title: 'Purpose-Driven Initiatives',
+    desc: 'Passionate about social impact — previously leading education, youth music, and blood donation initiatives including The Winner, Miyuru Handewa, and Raktha Jeewa.',
+    link: '/experience',
+    linkText: 'See Experience →'
+  }
+];
 
 // Custom hook for numeric stats counting
 function useCounter(target, duration = 1500) {
@@ -22,7 +89,7 @@ function useCounter(target, duration = 1500) {
 
     let totalMiliseconds = duration;
     let incrementTime = Math.abs(Math.floor(totalMiliseconds / end));
-    
+
     let timer = setInterval(() => {
       start += 1;
       setCount(start);
@@ -44,19 +111,10 @@ export default function Home() {
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(100);
 
-  const phrases = [
-    'Machine Learning Engineer',
-    'AI Researcher',
-    'Deep Learning Enthusiast',
-    'Computer Vision Expert',
-    'NLP Practitioner',
-    'Audio AI Researcher'
-  ];
-
   useEffect(() => {
     const handleType = () => {
-      const i = loopNum % phrases.length;
-      const fullText = phrases[i];
+      const i = loopNum % HERO_PHRASES.length;
+      const fullText = HERO_PHRASES[i];
 
       if (isDeleting) {
         setText(fullText.substring(0, text.length - 1));
@@ -80,12 +138,6 @@ export default function Home() {
 
   const countProjects = useCounter(20);
 
-  // 1 Example per section for clean, mobile-friendly scannability
-  const topExp = experienceData[0]; // 1 Experience example
-  const featuredProj = personalProjects[0]; // 1 Featured Project example
-  const recentPub = publicationsData[0]; // 1 Publication example
-  const latestBlog = blogsData[0]; // 1 Blog example
-
   return (
     <div>
       {/* ═══ HERO — Book Cover ═══ */}
@@ -93,24 +145,21 @@ export default function Home() {
         <div>
           <div className="hero-badge">
             <span className="dot"></span>
-            Available for Research Collaborations
+            Available for Project Management & Coordination
           </div>
 
           <p className="hero-eyebrow">Chapter I — Introduction</p>
 
           <h1 className="hero-title">
-            Building the Future<br/>with <span className="gradient-text">Intelligent Systems</span>
+            Building the Future<br />with <span className="gradient-text">Intelligent Systems</span>
           </h1>
 
           <p className="hero-subtitle">
             <span className="hero-typing">{text}</span><span className="cursor"></span>
           </p>
-          <p className="hero-subtitle" style={{ marginTop: '-0.5rem' }}>
-            Turning complex data into impactful research — from audio AI to computer vision and beyond.
-          </p>
 
           <div className="hero-actions">
-            <Link to="/about" className="btn btn-primary" id="hero-about-me">About Me</Link>
+            <a href="#about-section" className="btn btn-primary" id="hero-about-me">About Me</a>
             <Link to="/experience" className="btn btn-outline" id="hero-experience">Experience</Link>
             <Link to="/projects" className="btn btn-outline" id="hero-view-projects">Projects</Link>
           </div>
@@ -134,190 +183,181 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ SECTION 1: ABOUT ME (1 Spotlight Summary) ═══ */}
-      <section style={{ padding: '4rem 2rem', background: 'var(--bg-secondary)' }}>
+      {/* ═══ ABOUT SECTION (Merged from About page) ═══ */}
+      <section id="about-section" style={{ padding: '5rem 2rem', background: 'var(--bg-secondary)', scrollMarginTop: '96px' }}>
         <div className="container">
-          <SectionHeader 
-            chapter="Chapter II" 
-            title="About Me" 
-            subtitle="Passionate Research Engineer creating reliable AI & software systems."
+          <SectionHeader
+            chapter="Chapter II — The Author"
+            title="About Me"
+            subtitle="Turning ideas into meaningful, well-delivered technology solutions."
           />
 
-          <ScrollReveal className="card" style={{ padding: '2rem', marginTop: '2rem', maxWidth: '850px', margin: '2rem auto 0' }}>
-            <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' }}>
-              <div style={{ flexShrink: 0, margin: '0 auto' }}>
-                <img 
-                  src="/images/photo.jpg" 
-                  alt="Sashini Sewwandi" 
-                  style={{ width: '110px', height: '110px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--accent-gold)' }} 
-                />
+          <div className="about-grid" style={{ marginTop: '3rem' }}>
+            <ScrollReveal className="about-visual">
+              <div className="about-avatar" style={{ animation: 'float 5s ease-in-out infinite' }}>
+                <img src="/images/photo.jpg" alt="Sashini Sewwandi" />
               </div>
-              <div style={{ flex: 1, minWidth: '260px' }}>
-                <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>
-                  Sashini Sewwandi — <span className="gradient-text">Research & QA Engineer</span>
-                </h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: '1.7', marginBottom: '1.2rem' }}>
-                  Specializing in machine learning, computer vision, audio AI, and quality assurance. Dedicated to building accessible, ethical, and high-impact technology.
-                </p>
-                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--accent-teal-light)', background: 'rgba(10, 106, 71, 0.15)', padding: '0.3rem 0.75rem', borderRadius: '20px', fontWeight: '500' }}>
-                    ● Open to Collaborations & Roles
-                  </span>
-                  <Link to="/about" style={{ color: 'var(--accent-gold)', fontSize: '0.88rem', fontWeight: '600', textDecoration: 'none' }}>
-                    Read Full Bio →
-                  </Link>
+              <div className="experience-badge">
+                <div className="num">4+</div>
+                <div className="lbl">Years Exp.</div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal className="about-content" delayClass="reveal-delay-2">
+              <h2>Project Management &amp;<br /><span className="gradient-text">Product Operations</span></h2>
+              <p>An IT graduate and technology professional passionate about managing projects, coordinating teams, and delivering impactful digital solutions that truly serve the people who use them.</p>
+              <p>I bring together technical understanding, leadership, and clear communication to bridge the gap between business expectations and technology teams — ensuring every initiative moves forward with clarity and accountability.</p>
+              <p>Beyond day-to-day delivery, I enjoy exploring applied AI research, writing about modern software and enterprise integration, and contributing to initiatives centered on education and community well-being.</p>
+              <div className="about-info">
+                <div className="info-item">
+                  <span className="info-label">Location</span>
+                  <span className="info-value">Kalutara, Sri Lanka (Willing to Relocate)</span>
+                </div>
+                <div className="info-item">
+                  <span className="info-label">Focus</span>
+                  <span className="info-value">Project Management &amp; Product Ops</span>
+                </div>
+                <div className="info-item">
+                  <span className="info-label">Research</span>
+                  <span className="info-value">1 Conference Paper (CICN 2024)</span>
+                </div>
+                <div className="info-item">
+                  <span className="info-label">Availability</span>
+                  <span className="info-value" style={{ color: 'var(--accent-teal-light)' }}>● Open to Work &amp; Relocation</span>
+                </div>
+                <div className="info-item">
+                  <span className="info-label">Target Roles</span>
+                  <span className="info-value">PM, Product Owner, QA &amp; Research</span>
                 </div>
               </div>
+              <div className="hero-actions" style={{ justifyContent: 'flex-start', marginTop: '1.5rem' }}>
+                <Link to="/contact" className="btn btn-primary" id="about-contact-btn">Get In Touch</Link>
+                <Link to="/experience" className="btn btn-outline" id="about-exp-btn">Experience &amp; Skills →</Link>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ APPROACH & VALUES ═══ */}
+      <section style={{ padding: '4.5rem 2rem' }}>
+        <div className="container">
+          <SectionHeader
+            chapter="How I Work"
+            title="Approach & Values"
+            subtitle="The principles that guide how I lead collaboration, communicate, and deliver outcomes."
+          />
+
+          <div className="skills-grid" style={{ marginTop: '2.5rem' }}>
+            {principles.map((item, idx) => (
+              <ScrollReveal
+                key={item.title}
+                className="card skill-card"
+                delayClass={`reveal-delay-${idx + 1}`}
+              >
+                <div className="skill-icon">{item.icon}</div>
+                <div className="skill-name">{item.title}</div>
+                <p className="skill-desc">{item.desc}</p>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ BEYOND WORK & INTERESTS ═══ */}
+      <section style={{ background: 'var(--bg-secondary)', padding: '4.5rem 2rem' }}>
+        <div className="container">
+          <SectionHeader
+            chapter="Beyond Work"
+            title="Impact & Interests"
+            subtitle="A closer look at the research, writing, and community efforts that shape my perspective."
+          />
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: '1.5rem',
+              marginTop: '2.5rem'
+            }}
+          >
+            {highlights.map((item, idx) => (
+              <ScrollReveal
+                key={item.title}
+                className="card"
+                delayClass={`reveal-delay-${idx + 1}`}
+                style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '2rem' }}
+              >
+                <span className="section-tag" style={{ width: 'fit-content', fontSize: '0.72rem' }}>
+                  {item.label}
+                </span>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--text-primary)' }}>
+                  {item.title}
+                </h3>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: '1.7', flex: 1 }}>
+                  {item.desc}
+                </p>
+                <Link
+                  to={item.link}
+                  style={{ color: 'var(--accent-gold-light)', fontSize: '0.88rem', fontWeight: 600, marginTop: '0.25rem' }}
+                >
+                  {item.linkText}
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal style={{ marginTop: '3rem', textAlign: 'center' }}>
+            <p
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.75rem',
+                letterSpacing: '2px',
+                textTransform: 'uppercase',
+                color: 'var(--accent-gold-light)',
+                marginBottom: '1rem'
+              }}
+            >
+              Areas of Interest
+            </p>
+            <div className="pub-keyword-cloud" style={{ justifyContent: 'center', maxWidth: '820px', margin: '0 auto' }}>
+              {interestTags.map((tag) => (
+                <span key={tag} className="pub-keyword">{tag}</span>
+              ))}
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ═══ SECTION 2: EXPERIENCE (1 Spotlight Role) ═══ */}
-      <section style={{ padding: '4rem 2rem' }}>
-        <div className="container">
-          <SectionHeader 
-            chapter="Chapter III" 
-            title="Work Experience" 
-            subtitle="Highlights from software quality engineering and business operations."
-          />
-
-          <ScrollReveal className="timeline" style={{ marginTop: '2rem', maxWidth: '850px', margin: '2rem auto 0' }}>
-            <div className="timeline-item">
-              <div className="timeline-dot"></div>
-              <div className="timeline-period">{topExp.period}</div>
-              <div className="timeline-role">{topExp.role}</div>
-              <div className="timeline-org">{topExp.org}</div>
-              <p className="timeline-desc">{topExp.desc}</p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-            <Link to="/experience" className="btn btn-outline" id="all-exp-btn">
-              View Full Experience Timeline →
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ═══ SECTION 3: CORE SKILLS (Overview Grid) ═══ */}
-      <section style={{ padding: '4rem 2rem', background: 'var(--bg-secondary)' }}>
-        <div className="container">
-          <SectionHeader 
-            chapter="Chapter IV" 
-            title="Skill Domains" 
-            subtitle="Core technical strengths across AI research and engineering."
-          />
-
-          <div className="skills-grid" style={{ marginTop: '2rem' }}>
-            <ScrollReveal className="card skill-card">
-              <div className="skill-icon">🧠</div>
-              <div className="skill-name">Machine Learning</div>
-              <p className="skill-desc">Supervised/unsupervised models, PyTorch, TensorFlow & scikit-learn.</p>
-            </ScrollReveal>
-
-            <ScrollReveal className="card skill-card">
-              <div className="skill-icon">👁️</div>
-              <div className="skill-name">Computer Vision & Audio AI</div>
-              <p className="skill-desc">CNNs, vision transformers, Librosa, OpenCV & audio fake call detection.</p>
-            </ScrollReveal>
-
-            <ScrollReveal className="card skill-card">
-              <div className="skill-icon">🧪</div>
-              <div className="skill-name">QA & Test Automation</div>
-              <p className="skill-desc">Automated testing, JMeter load testing, API testing, and UAT.</p>
-            </ScrollReveal>
-
-            <ScrollReveal className="card skill-card">
-              <div className="skill-icon">☁️</div>
-              <div className="skill-name">Deployment & Tools</div>
-              <p className="skill-desc">FastAPI, Docker, AWS S3/EC2, Git, Python, Dart & JavaScript.</p>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ SECTION 4: FEATURED PROJECT (1 Spotlight Project) ═══ */}
-      <section style={{ padding: '4rem 2rem' }}>
-        <div className="container">
-          <SectionHeader 
-            chapter="Chapter V" 
-            title="Featured Project" 
-            subtitle="Highlighting key engineering and research innovations."
-          />
-
-          <div style={{ maxWidth: '850px', margin: '2rem auto 0' }}>
-            <ProjectCard project={featuredProj} delayClass="reveal" />
-          </div>
-
-          <ScrollReveal style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-            <Link to="/projects" className="btn btn-outline" id="all-projects-btn">
-              View All Projects →
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ═══ SECTION 5: PUBLICATIONS (1 Spotlight Paper) ═══ */}
-      <section style={{ padding: '4rem 2rem', background: 'var(--bg-secondary)' }}>
-        <div className="container">
-          <SectionHeader 
-            chapter="Chapter VI" 
-            title="Research Publication" 
-            subtitle="Peer-reviewed scientific contributions."
-          />
-
-          <div style={{ maxWidth: '850px', margin: '2rem auto 0' }}>
-            <PubCard pub={recentPub} delayClass="reveal" />
-          </div>
-
-          <ScrollReveal style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-            <Link to="/publications" className="btn btn-outline" id="all-pubs-btn">
-              All Publications →
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ═══ SECTION 6: BLOG (1 Spotlight Article) ═══ */}
-      <section style={{ padding: '4rem 2rem' }}>
-        <div className="container">
-          <SectionHeader 
-            chapter="Chapter VII" 
-            title="Featured Article" 
-            subtitle="Technical writings, research essays, and thoughts on AI."
-          />
-
-          <div style={{ maxWidth: '850px', margin: '2rem auto 0' }}>
-            <BlogCard blog={latestBlog} delayClass="reveal" />
-          </div>
-
-          <ScrollReveal style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-            <Link to="/blog" className="btn btn-outline" id="all-blogs-btn">
-              Read All Articles →
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ═══ SECTION 7: CTA BANNER ═══ */}
-      <section style={{ background: 'var(--bg-secondary)', padding: '5rem 2rem' }}>
+      {/* ═══ CTA BANNER ═══ */}
+      <section style={{ padding: '5rem 2rem 5.5rem' }}>
         <div className="container">
           <ScrollReveal className="cta-card-upgraded">
             <div className="cta-badge">✦ Epilogue ✦</div>
             <h2 className="cta-title">
-              Let's Write the Next<br/><span className="gradient-text">Chapter Together</span>
+              Ready to Build Something <span className="gradient-text">Meaningful?</span>
             </h2>
             <p className="cta-desc">
-              Open to research collaborations, freelance AI projects, and full-time engineering roles.
+              I'm open to project management, product operations, QA engineering, and research collaborations — and happy to relocate for the right opportunity.
             </p>
-            <Link to="/contact" className="btn btn-primary btn-cta-glow" id="cta-contact-btn">
-              Get In Touch 
-              <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </Link>
+            <div className="hero-actions" style={{ justifyContent: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+              <Link to="/contact" className="btn btn-primary btn-cta-glow" id="cta-contact-btn">
+                Get In Touch
+                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </Link>
+              <a
+                href="https://shashi2024.github.io/CV/"
+                className="btn btn-outline"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="cta-cv-btn"
+              >
+                Download CV
+              </a>
+            </div>
           </ScrollReveal>
         </div>
       </section>

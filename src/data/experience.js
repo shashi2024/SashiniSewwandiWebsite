@@ -1,9 +1,9 @@
 export const experienceData = [
   {
     period: 'January, 2025 – Present',
-    role: 'Associate Quality Assurance Engineer',
+    role: 'Associate QA Engineer & ERP Product Owner',
     org: 'Zincat Technology Pvt Ltd',
-    desc: 'As an Associate Quality Assurance Engineer, I contributed to delivering reliable and high-quality software solutions through manual and automated testing practices. I implemented automated tests to improve efficiency and test coverage while conducting load and performance testing using JMeter to evaluate system stability and responsiveness. My responsibilities included API testing, User Acceptance Testing (UAT), client coordination, and project proposal preparation. I also delivered product demonstrations and training sessions for clients and internal teams to ensure smooth system adoption. By coordinating project activities and collaborating with cross-functional teams, I consistently supported timely delivery while maintaining quality standards and enhancing the overall user experience.'
+    desc: 'Contributed to successful software product delivery through project coordination, product ownership responsibilities, stakeholder communication and quality assurance. Took ownership responsibilities across three live client ERP systems, acting as a key point of contact between clients and development teams to coordinate requirements, resolve issues and support continuous product improvements. Coordinated project activities, monitored reported issues, prepared weekly client progress reports and facilitated product demonstrations and training sessions. Supported User Acceptance Testing (UAT), implementation activities and release readiness while ensuring solutions aligned with client expectations. Additionally, collaborated with cross-functional teams to track deliverables, manage defects and maintain product quality throughout the development lifecycle.'
   },
   {
     period: 'December, 2021 – February, 2024',
@@ -22,5 +22,28 @@ export const experienceData = [
     role: 'Head Prefect and Junior Prefect',
     org: 'Kalutara Balica National School',
     desc: 'Through leading large-scale student community service projects, I developed strong planning, time management, and multitasking abilities while effectively managing diverse teams of volunteers and participants. Coordinating multiple activities simultaneously strengthened my problem-solving and decision-making skills, enabling me to deliver projects efficiently within deadlines. Managing large groups of students enhanced my communication, leadership, and interpersonal skills, helping me foster collaboration and maintain team motivation. These experiences significantly contributed to my personal and professional growth, improving my confidence, adaptability, and ability to lead teams effectively while creating meaningful and positive impacts within the community.'
+  }
+];
+
+export const coreSkillsData = [
+  {
+    icon: '📋',
+    name: 'Project & Product Delivery',
+    desc: 'Project Coordination, Product Ownership, Agile, Scrum, Requirements Clarification, Issue Tracking, Project Documentation, Progress Reporting, Jira'
+  },
+  {
+    icon: '🤝',
+    name: 'Implementation & Stakeholder Management',
+    desc: 'ERP Systems, Client Coordination, Stakeholder Communication, UAT Coordination, End-User Training, Client Onboarding, Requirements Gathering'
+  },
+  {
+    icon: '🧪',
+    name: 'Software Quality Assurance',
+    desc: 'Manual Testing, Functional Testing, Regression Testing, Smoke Testing, Integration Testing, API Testing, Performance Testing, Postman, JMeter, GitHub'
+  },
+  {
+    icon: '🧠',
+    name: 'Artificial Intelligence',
+    desc: 'Python, Machine Learning, Deep Learning, Neural Network, Speech Processing'
   }
 ];

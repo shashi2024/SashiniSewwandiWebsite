@@ -27,17 +27,26 @@ export default function PubCard({ pub, delayClass = "" }) {
   return (
     <ScrollReveal delayClass={delayClass}>
       <div className="card pub-card">
-        <span className={`pub-type ${getPubTypeClass(pub.type)}`}>
-          {pub.typeLabel}
-        </span>
+        <div className="pub-card-head">
+          <span className={`pub-type ${getPubTypeClass(pub.type)}`}>
+            {pub.typeLabel}
+          </span>
+          {pub.year && <span className="pub-year-pill">{pub.year}</span>}
+        </div>
         <h3 className="pub-title">{pub.title}</h3>
         <div className="pub-authors">
           {/* Note: Sashini Sithara is highlighted */}
           <span dangerouslySetInnerHTML={{ __html: pub.authors.replace('Sashini Sithara', '<strong>Sashini Sithara</strong>') }}></span>
         </div>
         <div className="pub-venue">
-          {pub.venue}
-          {pub.yearSuffix && <span>{pub.yearSuffix}</span>}
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>
+            {pub.venue}
+            {pub.yearSuffix && <span className="pub-year-suffix">{pub.yearSuffix}</span>}
+          </span>
         </div>
         <p className="pub-abstract">{pub.abstract}</p>
         <div className="pub-links">

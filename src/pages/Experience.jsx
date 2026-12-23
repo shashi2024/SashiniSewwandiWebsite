@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
-import { experienceData } from '../data/experience';
+import { experienceData, coreSkillsData } from '../data/experience';
 
 export default function Experience() {
   return (
@@ -21,7 +21,7 @@ export default function Experience() {
             <div className="chapter-divider"><span className="ornament">✦</span></div>
           </ScrollReveal>
           <ScrollReveal>
-            <p className="section-subtitle">A chronicle of software quality engineering, business management, and community leadership.</p>
+            <p className="section-subtitle">A chronicle of project delivery, ERP product ownership, software quality engineering, and community leadership.</p>
           </ScrollReveal>
         </div>
       </div>
@@ -54,34 +54,22 @@ export default function Experience() {
         <div className="container">
           <SectionHeader 
             chapter="Highlights" 
-            title="Core Professional Skills" 
-            subtitle="Skills developed through years of QA engineering, client relations, and team management."
+            title="Core Competencies & Skills" 
+            subtitle="Skills developed across project delivery, ERP implementation, quality assurance, and applied AI."
           />
 
           <div className="skills-grid" style={{ marginTop: '2.5rem' }}>
-            <ScrollReveal className="card skill-card" delayClass="reveal-delay-1">
-              <div className="skill-icon">🧪</div>
-              <div className="skill-name">QA & Test Automation</div>
-              <p className="skill-desc">Manual and automated testing, JMeter load testing, API testing, and User Acceptance Testing (UAT).</p>
-            </ScrollReveal>
-
-            <ScrollReveal className="card skill-card" delayClass="reveal-delay-2">
-              <div className="skill-icon">💼</div>
-              <div className="skill-name">Client & Operations</div>
-              <p className="skill-desc">Product demos, client coordination, project proposals, sales operations, and customer support management.</p>
-            </ScrollReveal>
-
-            <ScrollReveal className="card skill-card" delayClass="reveal-delay-3">
-              <div className="skill-icon">🤝</div>
-              <div className="skill-name">Leadership & Governance</div>
-              <p className="skill-desc">Director & project leader for award-winning initiatives, volunteer coordination, and stakeholder management.</p>
-            </ScrollReveal>
-
-            <ScrollReveal className="card skill-card" delayClass="reveal-delay-4">
-              <div className="skill-icon">⚡</div>
-              <div className="skill-name">Execution & Delivery</div>
-              <p className="skill-desc">Budgeting, event execution, time management, and maintaining quality standards under tight deadlines.</p>
-            </ScrollReveal>
+            {coreSkillsData.map((skill, idx) => (
+              <ScrollReveal
+                key={skill.name}
+                className="card skill-card"
+                delayClass={`reveal-delay-${idx + 1}`}
+              >
+                <div className="skill-icon">{skill.icon}</div>
+                <div className="skill-name">{skill.name}</div>
+                <p className="skill-desc">{skill.desc}</p>
+              </ScrollReveal>
+            ))}
           </div>
 
           <ScrollReveal style={{ textAlign: 'center', marginTop: '3.5rem' }}>
