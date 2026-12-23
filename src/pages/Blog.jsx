@@ -149,7 +149,7 @@ export default function Blog() {
                 <div className="sidebar-title">✍️ The Author</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
                   <div style={{ width: '54px', height: '54px', borderRadius: '50%', background: 'var(--gradient-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', border: '2px solid var(--accent-gold-light)', flexShrink: 0, overflow: 'hidden' }}>
-                    <img src="/images/image.png" alt="Sashini Sewwandi" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src="/images/photo.jpg" alt="Sashini Sewwandi" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.98rem', color: 'var(--text-primary)' }}>Sashini Sewwandi</div>
