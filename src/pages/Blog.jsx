@@ -17,7 +17,7 @@ export default function Blog() {
 
   const filteredBlogs = blogsData.filter((blog) => {
     // 1. Filter by search term
-    const matchesSearch = 
+    const matchesSearch =
       blog.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       blog.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
       blog.categoryLabel.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -99,13 +99,13 @@ export default function Blog() {
           {/* Search */}
           <ScrollReveal className="search-wrap visible">
             <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input 
-              type="text" 
-              className="search-input" 
-              placeholder="Search posts, topics, or keywords…" 
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search posts, topics, or keywords…"
               value={searchTerm}
               onChange={handleSearchChange}
             />
@@ -129,9 +129,9 @@ export default function Blog() {
 
               {filteredBlogs.length > 0 ? (
                 filteredBlogs.map((blog, idx) => (
-                  <BlogCard 
-                    key={blog.id} 
-                    blog={blog} 
+                  <BlogCard
+                    key={blog.id}
+                    blog={blog}
                     delayClass={`reveal-delay-${(idx % 3) + 1}`}
                   />
                 ))
@@ -149,7 +149,7 @@ export default function Blog() {
                 <div className="sidebar-title">✍️ The Author</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
                   <div style={{ width: '54px', height: '54px', borderRadius: '50%', background: 'var(--gradient-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', border: '2px solid var(--accent-gold-light)', flexShrink: 0, overflow: 'hidden' }}>
-                    <img src="/images/photo.jpg" alt="Sashini Sewwandi" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src="/images/image.png" alt="Sashini Sewwandi" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.98rem', color: 'var(--text-primary)' }}>Sashini Sewwandi</div>
@@ -181,11 +181,11 @@ export default function Blog() {
               <ScrollReveal className="card sidebar-card" delayClass="reveal-delay-2">
                 <div className="sidebar-title">🔥 Popular Posts</div>
                 {popularPosts.map((post) => (
-                  <a 
-                    key={post.id} 
-                    href={post.url} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+                  <a
+                    key={post.id}
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="sidebar-post-item"
                   >
                     <div className="sidebar-post-title">{post.title}</div>

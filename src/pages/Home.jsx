@@ -195,7 +195,7 @@ export default function Home() {
           <div className="about-grid" style={{ marginTop: '3rem' }}>
             <ScrollReveal className="about-visual">
               <div className="about-avatar" style={{ animation: 'float 5s ease-in-out infinite' }}>
-                <img src="/images/photo.jpg" alt="Sashini Sewwandi" />
+                <img src="/images/image.png" alt="Sashini Sewwandi" />
               </div>
               <div className="experience-badge">
                 <div className="num">4+</div>
