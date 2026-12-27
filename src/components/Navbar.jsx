@@ -5,15 +5,34 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
+
   // Close mobile nav when location changes
   useEffect(() => {
     setIsOpen(false);
-    document.body.style.overflow = '';
   }, [location]);
 
+  // Lock body scroll & handle Escape key while drawer is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
-    document.body.style.overflow = !isOpen ? 'hidden' : '';
+    setIsOpen((prev) => !prev);
   };
 
   const isActive = (path) => {
@@ -81,69 +100,115 @@ export default function Navbar() {
     </svg>
   );
 
+  const navItems = [
+    { path: '/', label: 'Home', icon: navSvgHome },
+    { path: '/experience', label: 'Experience', icon: navSvgExp },
+    { path: '/projects', label: 'Research & Projects', icon: navSvgProjects },
+    { path: '/publications', label: 'Publications', icon: navSvgPubs },
+    { path: '/blog', label: 'Blog', icon: navSvgBlog },
+    { path: '/contact', label: 'Contact', icon: navSvgContact, isCta: true }
+  ];
+
   return (
-    <nav className="navbar scrolled floating-navbar">
-      <div className="nav-container">
-        <Link to="/" className="nav-logo">
-          {logoSvg} Sashini Sewwandi
-        </Link>
-        <ul className={`nav-links ${isOpen ? 'open' : ''}`} id="nav-links">
-          <li>
-            <Link to="/" className={isActive('/') ? 'active' : ''}>
-              {navSvgHome} Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/experience" className={isActive('/experience') ? 'active' : ''}>
-              {navSvgExp} Experience
-            </Link>
-          </li>
-          <li>
-            <Link to="/projects" className={isActive('/projects') ? 'active' : ''}>
-              {navSvgProjects} Research & Projects
-            </Link>
-          </li>
-          <li>
-            <Link to="/publications" className={isActive('/publications') ? 'active' : ''}>
-              {navSvgPubs} Publications
-            </Link>
-          </li>
-          <li>
-            <Link to="/blog" className={isActive('/blog') ? 'active' : ''}>
-              {navSvgBlog} Blog
-            </Link>
-          </li>
-          <li>
-            <Link to="/contact" className={`nav-cta ${isActive('/contact') ? 'active' : ''}`}>
-              {navSvgContact} Contact
-            </Link>
-          </li>
-          <li>
-            <a
-              href="https://shashi2024.github.io/CV/"
-              className="nav-cv-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                setIsOpen(false);
-                document.body.style.overflow = '';
-              }}
+    <>
+      <nav className="navbar scrolled floating-navbar">
+        <div className="nav-container">
+          <Link to="/" className="nav-logo" onClick={closeMenu}>
+            {logoSvg} Sashini Sewwandi
+          </Link>
+          <ul className="nav-links" id="nav-links">
+            {navItems.map((item) => (
+              <li key={item.path}>
+                <Link
+                  to={item.path}
+                  className={`${item.isCta ? 'nav-cta' : ''} ${isActive(item.path) ? 'active' : ''}`.trim()}
+                >
+                  {item.icon} {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a
+                href="https://shashi2024.github.io/CV/"
+                className="nav-cv-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {navSvgDownload} CV
+              </a>
+            </li>
+          </ul>
+          <button
+            className={`hamburger ${isOpen ? 'open' : ''}`}
+            id="hamburger"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={toggleMenu}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer rendered outside <nav> so backdrop-filter/transform never clip fixed positioning */}
+      <div
+        className={`mobile-nav-backdrop ${isOpen ? 'open' : ''}`}
+        onClick={closeMenu}
+        aria-hidden="true"
+      />
+      <aside
+        id="mobile-nav-drawer"
+        className={`mobile-nav-drawer ${isOpen ? 'open' : ''}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!isOpen}
+      >
+        <div className="mobile-drawer-header">
+          <Link to="/" className="mobile-drawer-logo" onClick={closeMenu}>
+            {logoSvg} Sashini Sewwandi
+          </Link>
+          <button
+            type="button"
+            className="mobile-drawer-close"
+            onClick={closeMenu}
+            aria-label="Close menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav className="mobile-drawer-links">
+          {navItems.map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`mobile-drawer-link ${isActive(item.path) ? 'active' : ''}`}
+              onClick={closeMenu}
             >
-              {navSvgDownload} CV
-            </a>
-          </li>
-        </ul>
-        <button
-          className={`hamburger ${isOpen ? 'open' : ''}`}
-          id="hamburger"
-          aria-label="Toggle menu"
-          onClick={toggleMenu}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
+              <span className="mobile-drawer-icon">{item.icon}</span>
+              <span>{item.label}</span>
+              <span className="mobile-drawer-arrow" aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mobile-drawer-footer">
+          <a
+            href="https://shashi2024.github.io/CV/"
+            className="mobile-drawer-cv"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+          >
+            {navSvgDownload} Download CV
+          </a>
+        </div>
+      </aside>
+    </>
   );
 }
