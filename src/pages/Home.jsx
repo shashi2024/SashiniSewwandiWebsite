@@ -139,98 +139,112 @@ export default function Home() {
   const countProjects = useCounter(20);
 
   return (
-    <div>
-      {/* ═══ HERO — Book Cover ═══ */}
-      <section className="hero">
-        <div>
-          <div className="hero-badge">
-            <span className="dot"></span>
-            Available for Project Management & Coordination
+    <div className="editorial-home">
+      {/* ═══ EDITORIAL HERO ═══ */}
+      <section className="editorial-hero">
+        <div className="editorial-hero-arc" aria-hidden="true"></div>
+        <div className="editorial-hero-inner">
+          <div className="editorial-hero-content">
+            <p className="editorial-greeting">Hello, I'm</p>
+
+            <h1 className="editorial-name">
+              Sashini<br />
+              Sewwandi
+            </h1>
+
+            <p className="editorial-role">
+              <span className="editorial-role-dash" aria-hidden="true">—</span>
+              <span className="hero-typing">{text}</span>
+              <span className="cursor"></span>
+            </p>
+
+            <div className="editorial-socials" aria-label="Social profiles">
+              <a href="https://github.com/shashi2024" target="_blank" rel="noopener noreferrer" className="editorial-social-btn" title="GitHub" aria-label="GitHub">
+                <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="editorial-social-btn" title="LinkedIn" aria-label="LinkedIn">
+                <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="editorial-social-btn" title="Twitter/X" aria-label="Twitter">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="editorial-social-btn" title="Google Scholar" aria-label="Google Scholar">
+                <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
+              </a>
+            </div>
+
+            <div className="editorial-hero-links">
+              <a href="#about-section" className="editorial-link-primary" id="hero-about-me">
+                About Me <span aria-hidden="true">↓</span>
+              </a>
+              <Link to="/contact" className="editorial-link-subtle" id="hero-hire-me">
+                Hire Me <span aria-hidden="true">→</span>
+              </Link>
+              <Link to="/projects" className="editorial-link-subtle" id="hero-view-projects">
+                Projects <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
-          <p className="hero-eyebrow">Chapter I — Introduction</p>
-
-          <h1 className="hero-title">
-            Building the Future<br />with <span className="gradient-text">Intelligent Systems</span>
-          </h1>
-
-          <p className="hero-subtitle">
-            <span className="hero-typing">{text}</span><span className="cursor"></span>
-          </p>
-
-          <div className="hero-actions">
-            <a href="#about-section" className="btn btn-primary" id="hero-about-me">About Me</a>
-            <Link to="/experience" className="btn btn-outline" id="hero-experience">Experience</Link>
-            <Link to="/projects" className="btn btn-outline" id="hero-view-projects">Projects</Link>
-          </div>
-
-          <div className="hero-stats">
-            <div className="stat-item">
-              <div className="stat-number">1</div>
-              <div className="stat-label">Research Paper</div>
-            </div>
-            <div className="stat-divider"></div>
-            <div className="stat-item">
-              <div className="stat-number">4+ yrs</div>
-              <div className="stat-label">Experience</div>
-            </div>
-            <div className="stat-divider"></div>
-            <div className="stat-item">
-              <div className="stat-number">{countProjects}+</div>
-              <div className="stat-label">Projects Built</div>
+          <div className="editorial-hero-visual">
+            <div className="editorial-portrait-frame">
+              <img src="/images/photo.jpg" alt="Sashini Sewwandi" />
             </div>
           </div>
         </div>
+        <div className="editorial-hero-slant" aria-hidden="true"></div>
       </section>
 
-      {/* ═══ ABOUT SECTION (Merged from About page) ═══ */}
-      <section id="about-section" style={{ padding: '5rem 2rem', background: 'var(--bg-secondary)', scrollMarginTop: '96px' }}>
+      {/* ═══ EDITORIAL ABOUT SECTION ═══ */}
+      <section id="about-section" className="editorial-about" style={{ scrollMarginTop: '96px' }}>
         <div className="container">
-          <SectionHeader
-            chapter="Chapter II — The Author"
-            title="About Me"
-            subtitle="Turning ideas into meaningful, well-delivered technology solutions."
-          />
+          <div className="editorial-about-grid">
+            <ScrollReveal className="editorial-about-visual">
+              <div className="editorial-snapshot-wrap">
+                <div className="editorial-snapshot-slab" aria-hidden="true"></div>
+                <div className="editorial-snapshot-card">
+                  <div className="editorial-snapshot-badge">
+                    <span className="dot" aria-hidden="true"></span>
+                    Available for Project Management &amp; Product Ops
+                  </div>
 
-          <div className="about-grid" style={{ marginTop: '3rem' }}>
-            <ScrollReveal className="about-visual">
-              <div className="about-avatar" style={{ animation: 'float 5s ease-in-out infinite' }}>
-                <img src="/images/photo.jpg" alt="Sashini Sewwandi" />
-              </div>
-              <div className="experience-badge">
-                <div className="num">4+</div>
-                <div className="lbl">Years Exp.</div>
+                  <div className="editorial-snapshot-lead">
+                    <div className="editorial-snapshot-num">4+</div>
+                    <div className="editorial-snapshot-lbl">Years of<br />Experience</div>
+                  </div>
+
+                  <div className="editorial-snapshot-divider"></div>
+
+                  <div className="editorial-snapshot-grid">
+                    <div className="editorial-mini-stat">
+                      <span className="val">3</span>
+                      <span className="lbl">Live ERP Systems Owned</span>
+                    </div>
+                    <div className="editorial-mini-stat">
+                      <span className="val">{countProjects}+</span>
+                      <span className="lbl">Projects Built</span>
+                    </div>
+                    <div className="editorial-mini-stat">
+                      <span className="val">1 Paper</span>
+                      <span className="lbl">CICN 2024 Published</span>
+                    </div>
+                    <div className="editorial-mini-stat">
+                      <span className="val">Kalutara</span>
+                      <span className="lbl">Sri Lanka · Relocatable</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal className="about-content" delayClass="reveal-delay-2">
-              <h2>Project Management &amp;<br /><span className="gradient-text">Product Operations</span></h2>
+            <ScrollReveal className="editorial-about-content" delayClass="reveal-delay-2">
+              <span className="editorial-accent-bar" aria-hidden="true"></span>
+              <h2 className="editorial-about-title">About Me</h2>
               <p>An IT graduate and technology professional passionate about managing projects, coordinating teams, and delivering impactful digital solutions that truly serve the people who use them.</p>
               <p>I bring together technical understanding, leadership, and clear communication to bridge the gap between business expectations and technology teams — ensuring every initiative moves forward with clarity and accountability.</p>
-              <p>Beyond day-to-day delivery, I enjoy exploring applied AI research, writing about modern software and enterprise integration, and contributing to initiatives centered on education and community well-being.</p>
-              <div className="about-info">
-                <div className="info-item">
-                  <span className="info-label">Location</span>
-                  <span className="info-value">Kalutara, Sri Lanka (Willing to Relocate)</span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label">Focus</span>
-                  <span className="info-value">Project Management &amp; Product Ops</span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label">Research</span>
-                  <span className="info-value">1 Conference Paper (CICN 2024)</span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label">Availability</span>
-                  <span className="info-value" style={{ color: 'var(--accent-teal-light)' }}>● Open to Work &amp; Relocation</span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label">Target Roles</span>
-                  <span className="info-value">PM, Product Owner, QA &amp; Research</span>
-                </div>
-              </div>
-              <div className="hero-actions" style={{ justifyContent: 'flex-start', marginTop: '1.5rem' }}>
+              <p>Beyond day-to-day delivery across live ERP systems and software quality assurance, I explore applied AI research, write about modern software and enterprise integration, and contribute to community initiatives focused on education and well-being.</p>
+
+              <div className="editorial-about-actions">
                 <Link to="/contact" className="btn btn-primary" id="about-contact-btn">Get In Touch</Link>
                 <Link to="/experience" className="btn btn-outline" id="about-exp-btn">Experience &amp; Skills →</Link>
               </div>
