@@ -188,7 +188,7 @@ export default function Home() {
 
           <div className="editorial-hero-visual">
             <div className="editorial-portrait-frame">
-              <img src="/images/photo.jpg" alt="Sashini Sewwandi" />
+              <img src="/images/image.png" alt="Sashini Sewwandi" />
             </div>
           </div>
         </div>
