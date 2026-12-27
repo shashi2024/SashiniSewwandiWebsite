@@ -11,11 +11,10 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <div className="footer-logo">
+        <Link to="/" className="footer-logo">
           {logoSvg} Sashini Sewwandi
-        </div>
-        <p className="footer-copy">© 2027 Project Manager Portfolio. All rights reserved.</p>
-        <nav className="footer-links">
+        </Link>
+        <nav className="footer-links" aria-label="Footer navigation">
           <Link to="/">Home</Link>
           <Link to="/experience">Experience</Link>
           <Link to="/projects">Projects</Link>
@@ -23,6 +22,7 @@ export default function Footer() {
           <Link to="/blog">Blog</Link>
           <Link to="/contact">Contact</Link>
         </nav>
+        <p className="footer-copy">© 2027 Project Manager Portfolio. All rights reserved.</p>
       </div>
     </footer>
   );

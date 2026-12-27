@@ -96,22 +96,32 @@ export default function Contact() {
               <h3>Let's <span className="gradient-text">Connect</span></h3>
               <p>Whether you have a project idea, a research question, or just want to talk AI — my inbox is always open. I typically respond within 24 hours.</p>
 
-              <div className="contact-item">
+              <div className="contact-item contact-item-email">
                 <div className="contact-icon">✉️</div>
                 <div className="contact-item-text">
                   <div className="label">Email</div>
-                  <a href="mailto:sashinisithara20@gmail.com" className="value" style={{ color: 'var(--accent-teal-light)', textDecoration: 'underline' }}>
+                  <a href="mailto:sashinisithara20@gmail.com" className="value contact-email-link">
                     sashinisithara20@gmail.com
                   </a>
                 </div>
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className={`copy-email-btn ${copied ? 'copied' : ''}`}
                   onClick={handleCopyEmail}
                   title="Copy email address"
+                  aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
                 >
-                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span>{copied ? 'Copied! ✓' : 'Copy'}</span>
+                  {copied ? (
+                    <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  ) : (
+                    <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  )}
+                  <span>{copied ? 'Copied!' : 'Copy'}</span>
                 </button>
               </div>
 
@@ -148,8 +158,8 @@ export default function Contact() {
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-btn" id="social-linkedin" title="LinkedIn" aria-label="LinkedIn">
                   <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-btn" id="social-twitter" title="Twitter/X" aria-label="Twitter">
-                  <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <a href="https://shashisblogs2000.blogspot.com/" target="_blank" rel="noopener noreferrer" className="social-btn" id="social-blog" title="Blog" aria-label="Blog">
+                  <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.2 3H4.8C3.81 3 3 3.81 3 4.8v14.4c0 .99.81 1.8 1.8 1.8h14.4c.99 0 1.8-.81 1.8-1.8V4.8c0-.99-.81-1.8-1.8-1.8zM16.5 14.2c0 1.55-1.25 2.8-2.8 2.8h-3.4c-1.55 0-2.8-1.25-2.8-2.8V9.8C7.5 8.25 8.75 7 10.3 7h2.4c1.55 0 2.8 1.25 2.8 2.8v.2c0 .44.36.8.8.8.66 0 1.2.54 1.2 1.2v2.2h-1zm-6.1-5.2c-.39 0-.7.31-.7.7v.3c0 .39.31.7.7.7h2c.39 0 .7-.31.7-.7v-.3c0-.39-.31-.7-.7-.7h-2zm3.2 4.3h-3.2c-.39 0-.7.31-.7.7v.3c0 .39.31.7.7.7h3.2c.39 0 .7-.31.7-.7V14c0-.39-.31-.7-.7-.7z"/></svg>
                 </a>
                 <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="social-btn" id="social-scholar" title="Google Scholar" aria-label="Google Scholar">
                   <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
